@@ -561,3 +561,60 @@ body { font-family: 'Sora', sans-serif; background: #060d18; color: #c8d8ec; min
   .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .search-bar input { width: 130px; }
 }
+
+/* ═══ TICKET ID PREVIEW ═══ */
+.ticket-id-preview {
+  font-family: var(--mono); font-size: 0.78rem;
+  color: var(--text2); background: var(--bg);
+  border: 1px solid var(--border); border-radius: 7px;
+  padding: 10px 14px; display: inline-flex; align-items: center; gap: 8px;
+}
+.ticket-id-preview span {
+  color: var(--blue); font-weight: 700; font-size: 0.88rem; letter-spacing: 1px;
+}
+
+/* ═══ OVERDUE PILL & FLAG ═══ */
+.pill.overdue { background: rgba(239,68,68,0.12); color: #ef4444; border: 1px solid rgba(239,68,68,0.25); }
+.overdue-flag {
+  display: inline-flex; align-items: center; gap: 4px;
+  font-family: var(--mono); font-size: 0.62rem; font-weight: 700;
+  color: #ef4444; background: rgba(239,68,68,0.1);
+  border: 1px solid rgba(239,68,68,0.2);
+  padding: 2px 7px; border-radius: 20px; white-space: nowrap;
+}
+.overdue-flag::before { content: "⚠"; font-size: 0.65rem; }
+.red-val { color: var(--red) !important; }
+
+/* ═══ EMAIL TOAST ═══ */
+.email-toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 1000;
+  display: flex; align-items: flex-start; gap: 12px;
+  background: var(--bg1); border: 1px solid rgba(59,130,246,0.3);
+  border-radius: 12px; padding: 14px 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 1px rgba(59,130,246,0.1);
+  max-width: 340px; animation: toastIn 0.3s ease;
+  transition: opacity 0.3s;
+}
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.toast-icon {
+  font-size: 1.2rem; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 8px;
+  background: var(--blue-bg); display: flex; align-items: center; justify-content: center;
+}
+.toast-title { font-size: 0.82rem; font-weight: 600; color: var(--text); margin-bottom: 3px; }
+.toast-msg { font-size: 0.75rem; color: var(--text2); line-height: 1.4; }
+.toast-close {
+  background: none; border: none; color: var(--text3);
+  cursor: pointer; font-size: 0.85rem; padding: 2px 4px;
+  margin-left: auto; align-self: flex-start; flex-shrink: 0;
+  transition: color 0.15s;
+}
+.toast-close:hover { color: var(--red); }
+
+/* ═══ DATE INPUT DARK THEME ═══ */
+input[type="date"] {
+  color-scheme: dark;
+}
