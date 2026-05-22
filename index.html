@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ResolveIQ | IT Support Tracker</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ LOGIN ═══════════════════════════════ -->
+  <div id="login-page" class="page active">
+    <div class="login-bg">
+      <div class="bg-grid"></div>
+      <div class="bg-orb orb1"></div>
+      <div class="bg-orb orb2"></div>
+    </div>
+    <div class="login-wrap">
+      <div class="login-brand">
+        <div class="brand-icon">
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="11" height="11" rx="2" fill="#3b82f6"/>
+            <rect x="18" y="3" width="11" height="11" rx="2" fill="#3b82f6" opacity=".5"/>
+            <rect x="3" y="18" width="11" height="11" rx="2" fill="#3b82f6" opacity=".5"/>
+            <rect x="18" y="18" width="11" height="11" rx="2" fill="#3b82f6"/>
+          </svg>
+        </div>
+        <span class="brand-name">Resolve<span class="accent">IQ</span></span>
+      </div>
+      <h2 class="login-title">Welcome back</h2>
+      <p class="login-sub">Sign in to manage your IT support queue</p>
+
+      <div class="login-form">
+        <div class="field-group">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" id="login-email" placeholder="admin@company.com" />
+        </div>
+        <div class="field-group">
+          <label>PASSWORD</label>
+          <input type="password" id="login-password" placeholder="••••••••" />
+        </div>
+        <div id="login-err" class="err-msg hidden">Incorrect credentials. Try admin@company.com / admin123</div>
+        <button class="btn-primary full" onclick="doLogin()">Sign In</button>
+        <p class="login-demo">Demo: <code>admin@company.com</code> / <code>admin123</code></p>
+      </div>
+
+      <div class="login-footer-note">
+        <span class="dot-green"></span> Secure internal access only
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ APP ═══════════════════════════════ -->
+  <div id="app-page" class="page">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-icon sm">
+          <svg width="18" height="18" viewBox="0 0 32 32" fill="none">
+            <rect x="3" y="3" width="11" height="11" rx="2" fill="#3b82f6"/>
+            <rect x="18" y="3" width="11" height="11" rx="2" fill="#3b82f6" opacity=".5"/>
+            <rect x="3" y="18" width="11" height="11" rx="2" fill="#3b82f6" opacity=".5"/>
+            <rect x="18" y="18" width="11" height="11" rx="2" fill="#3b82f6"/>
+          </svg>
+        </div>
+        <span class="brand-name sm">Resolve<span class="accent">IQ</span></span>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a class="nav-link active" data-view="dashboard">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>
+          Dashboard
+        </a>
+        <a class="nav-link" data-view="new-ticket">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="16" stroke-width="2"/><line x1="8" y1="12" x2="16" y2="12" stroke-width="2"/></svg>
+          New Ticket
+        </a>
+        <a class="nav-link" data-view="all-tickets">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke-width="2"/><line x1="8" y1="13" x2="16" y2="13" stroke-width="2"/><line x1="8" y1="17" x2="12" y2="17" stroke-width="2"/></svg>
+          All Tickets
+          <span class="nav-count" id="nav-open-count">0</span>
+        </a>
+        <a class="nav-link" data-view="report">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><line x1="18" y1="20" x2="18" y2="10" stroke-width="2"/><line x1="12" y1="20" x2="12" y2="4" stroke-width="2"/><line x1="6" y1="20" x2="6" y2="14" stroke-width="2"/></svg>
+          Report
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-av">A</div>
+          <div class="user-meta">
+            <div class="user-name">Admin</div>
+            <div class="user-role">IT Manager</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="doLogout()" title="Sign out">
+          <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" stroke-width="2"/><polyline points="16,17 21,12 16,7" stroke-width="2"/><line x1="21" y1="12" x2="9" y2="12" stroke-width="2"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+
+      <!-- TOPBAR -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <h1 class="view-title" id="view-title">Dashboard</h1>
+        </div>
+        <div class="topbar-right">
+          <div class="search-bar">
+            <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2"/></svg>
+            <input type="text" id="global-search" placeholder="Search tickets..." oninput="globalSearch()" />
+          </div>
+          <div class="date-display" id="date-display"></div>
+        </div>
+      </header>
+
+      <!-- ── VIEW: DASHBOARD ── -->
+      <section class="view active" id="view-dashboard">
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-icon blue"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-total">0</div>
+              <div class="kpi-label">Total Tickets</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon orange"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-open">0</div>
+              <div class="kpi-label">Open</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon yellow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-inprog">0</div>
+              <div class="kpi-label">In Progress</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon green"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="20,6 9,17 4,12" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-resolved">0</div>
+              <div class="kpi-label">Resolved</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon red"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-critical">0</div>
+              <div class="kpi-label">Critical</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon purple"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke-width="2"/></svg></div>
+            <div class="kpi-body">
+              <div class="kpi-val" id="kpi-avg-res">—</div>
+              <div class="kpi-label">Avg Resolution</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dash-row">
+          <div class="dash-card wide">
+            <div class="card-head">
+              <span class="card-title">Tickets by Category</span>
+            </div>
+            <div class="bar-chart-wrap" id="category-chart"></div>
+          </div>
+          <div class="dash-card">
+            <div class="card-head">
+              <span class="card-title">Priority Breakdown</span>
+            </div>
+            <canvas id="priority-donut" height="170"></canvas>
+            <div class="donut-legend" id="donut-legend"></div>
+          </div>
+        </div>
+
+        <div class="dash-card full">
+          <div class="card-head">
+            <span class="card-title">Recent Tickets</span>
+            <a class="card-link" onclick="switchView('all-tickets')">View all</a>
+          </div>
+          <div id="recent-tickets-list"></div>
+        </div>
+
+      </section>
+
+      <!-- ── VIEW: NEW TICKET ── -->
+      <section class="view" id="view-new-ticket">
+        <div class="form-card">
+          <div class="form-card-head">
+            <h2>Submit a Support Ticket</h2>
+            <p>Fill in the details below and your request will be tracked automatically.</p>
+          </div>
+
+          <div class="form-grid">
+            <div class="field-group">
+              <label>TICKET TITLE <span class="req">*</span></label>
+              <input type="text" id="t-title" placeholder="Short description of the issue" />
+            </div>
+            <div class="field-group">
+              <label>REQUESTER NAME <span class="req">*</span></label>
+              <input type="text" id="t-requester" placeholder="Full name" />
+            </div>
+            <div class="field-group">
+              <label>DEPARTMENT</label>
+              <select id="t-dept">
+                <option value="">Select department</option>
+                <option>IT</option>
+                <option>Finance</option>
+                <option>HR</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Marketing</option>
+                <option>Executive</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>CATEGORY <span class="req">*</span></label>
+              <select id="t-category">
+                <option value="">Select category</option>
+                <option>Hardware</option>
+                <option>Software</option>
+                <option>Network</option>
+                <option>Access / Permissions</option>
+                <option>Email</option>
+                <option>Security</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>PRIORITY <span class="req">*</span></label>
+              <select id="t-priority">
+                <option value="">Select priority</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label>ASSIGNED TO</label>
+              <input type="text" id="t-assigned" placeholder="Technician name (optional)" />
+            </div>
+          </div>
+
+          <div class="field-group full-col">
+            <label>DESCRIPTION <span class="req">*</span></label>
+            <textarea id="t-desc" rows="5" placeholder="Describe the issue in detail. Include any error messages, steps to reproduce, and impact on work..."></textarea>
+          </div>
+
+          <div id="form-err" class="err-msg hidden">Please fill in all required fields.</div>
+          <div id="form-success" class="success-msg hidden">Ticket submitted successfully.</div>
+
+          <div class="form-actions">
+            <button class="btn-ghost" onclick="resetForm()">Clear Form</button>
+            <button class="btn-primary" onclick="submitTicket()">Submit Ticket</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── VIEW: ALL TICKETS ── -->
+      <section class="view" id="view-all-tickets">
+        <div class="tickets-toolbar">
+          <div class="filter-group">
+            <select class="filter-sel" id="filter-status" onchange="renderAllTickets()">
+              <option value="all">All Statuses</option>
+              <option value="open">Open</option>
+              <option value="in-progress">In Progress</option>
+              <option value="resolved">Resolved</option>
+              <option value="closed">Closed</option>
+            </select>
+            <select class="filter-sel" id="filter-priority" onchange="renderAllTickets()">
+              <option value="all">All Priorities</option>
+              <option value="critical">Critical</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low</option>
+            </select>
+            <select class="filter-sel" id="filter-category" onchange="renderAllTickets()">
+              <option value="all">All Categories</option>
+              <option>Hardware</option>
+              <option>Software</option>
+              <option>Network</option>
+              <option>Access / Permissions</option>
+              <option>Email</option>
+              <option>Security</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <button class="btn-export-sm" onclick="exportTicketsCSV()">
+            <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" stroke-width="2"/><polyline points="7,10 12,15 17,10" stroke-width="2"/><line x1="12" y1="15" x2="12" y2="3" stroke-width="2"/></svg>
+            Export CSV
+          </button>
+        </div>
+        <div class="table-wrap">
+          <table class="tickets-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Title</th>
+                <th>Requester</th>
+                <th>Category</th>
+                <th>Priority</th>
+                <th>Status</th>
+                <th>Assigned</th>
+                <th>Date</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="tickets-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── VIEW: REPORT ── -->
+      <section class="view" id="view-report">
+        <div class="report-grid">
+          <div class="report-card">
+            <div class="report-card-title">Summary Report</div>
+            <div id="report-summary"></div>
+          </div>
+          <div class="report-card">
+            <div class="report-card-title">Resolution Rate</div>
+            <div class="resolution-ring-wrap">
+              <canvas id="resolution-ring" height="160"></canvas>
+              <div class="ring-center-text" id="ring-pct">0%</div>
+            </div>
+          </div>
+          <div class="report-card full-report">
+            <div class="report-card-title">Tickets by Department</div>
+            <div id="dept-chart"></div>
+          </div>
+          <div class="report-card full-report">
+            <div class="report-card-title">Recurring Issues (Top Categories)</div>
+            <div id="recurring-list"></div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TICKET DETAIL MODAL -->
+  <div id="modal-overlay" class="modal-overlay hidden" onclick="closeModal()">
+    <div class="modal" onclick="event.stopPropagation()">
+      <div class="modal-head">
+        <span class="modal-ticket-id" id="modal-id"></span>
+        <button class="modal-close" onclick="closeModal()">✕</button>
+      </div>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-desc-label">DESCRIPTION</div>
+      <p class="modal-desc" id="modal-desc"></p>
+      <div class="modal-status-row">
+        <label>UPDATE STATUS</label>
+        <select id="modal-status-sel" onchange="updateTicketStatus()">
+          <option value="open">Open</option>
+          <option value="in-progress">In Progress</option>
+          <option value="resolved">Resolved</option>
+          <option value="closed">Closed</option>
+        </select>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
