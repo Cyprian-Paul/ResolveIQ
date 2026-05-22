@@ -9,7 +9,7 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════ LOGIN ═══════════════════════════════ -->
+  <!-- LOGIN -->
   <div id="login-page" class="page active">
     <div class="login-bg">
       <div class="bg-grid"></div>
@@ -30,7 +30,6 @@
       </div>
       <h2 class="login-title">Welcome back</h2>
       <p class="login-sub">Sign in to manage your IT support queue</p>
-
       <div class="login-form">
         <div class="field-group">
           <label>EMAIL ADDRESS</label>
@@ -38,20 +37,19 @@
         </div>
         <div class="field-group">
           <label>PASSWORD</label>
-          <input type="password" id="login-password" placeholder="••••••••" />
+          <input type="password" id="login-password" placeholder="&bull;&bull;&bull;&bull;&bull;&bull;&bull;&bull;" />
         </div>
         <div id="login-err" class="err-msg hidden">Incorrect credentials. Try admin@company.com / admin123</div>
         <button class="btn-primary full" onclick="doLogin()">Sign In</button>
         <p class="login-demo">Demo: <code>admin@company.com</code> / <code>admin123</code></p>
       </div>
-
       <div class="login-footer-note">
         <span class="dot-green"></span> Secure internal access only
       </div>
     </div>
   </div>
 
-  <!-- ═══════════════════════════════ APP ═══════════════════════════════ -->
+  <!-- APP -->
   <div id="app-page" class="page">
 
     <!-- SIDEBAR -->
@@ -67,7 +65,6 @@
         </div>
         <span class="brand-name sm">Resolve<span class="accent">IQ</span></span>
       </div>
-
       <nav class="sidebar-nav">
         <a class="nav-link active" data-view="dashboard">
           <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><rect x="3" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1" stroke-width="2"/></svg>
@@ -87,7 +84,6 @@
           Report
         </a>
       </nav>
-
       <div class="sidebar-footer">
         <div class="user-chip">
           <div class="user-av">A</div>
@@ -113,56 +109,76 @@
         <div class="topbar-right">
           <div class="search-bar">
             <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="11" cy="11" r="8" stroke-width="2"/><line x1="21" y1="21" x2="16.65" y2="16.65" stroke-width="2"/></svg>
-            <input type="text" id="global-search" placeholder="Search tickets..." oninput="globalSearch()" />
+            <input type="text" id="global-search" placeholder="Search by title or requester..." oninput="globalSearch()" />
           </div>
           <div class="date-display" id="date-display"></div>
         </div>
       </header>
 
-      <!-- ── VIEW: DASHBOARD ── -->
+      <!-- VIEW: DASHBOARD -->
       <section class="view active" id="view-dashboard">
-
         <div class="kpi-grid">
           <div class="kpi-card">
-            <div class="kpi-icon blue"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke-width="2"/></svg></div>
+            <div class="kpi-icon blue">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" stroke-width="2"/><polyline points="14,2 14,8 20,8" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
               <div class="kpi-val" id="kpi-total">0</div>
               <div class="kpi-label">Total Tickets</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon orange"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke-width="2"/></svg></div>
+            <div class="kpi-icon orange">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><polyline points="12,6 12,12 16,14" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
               <div class="kpi-val" id="kpi-open">0</div>
               <div class="kpi-label">Open</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon yellow"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg></div>
+            <div class="kpi-icon yellow">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
               <div class="kpi-val" id="kpi-inprog">0</div>
               <div class="kpi-label">In Progress</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon green"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="20,6 9,17 4,12" stroke-width="2"/></svg></div>
+            <div class="kpi-icon green">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="20,6 9,17 4,12" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
               <div class="kpi-val" id="kpi-resolved">0</div>
               <div class="kpi-label">Resolved</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon red"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2"/></svg></div>
+            <div class="kpi-icon red">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" stroke-width="2"/><line x1="12" y1="9" x2="12" y2="13" stroke-width="2"/><line x1="12" y1="17" x2="12.01" y2="17" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
               <div class="kpi-val" id="kpi-critical">0</div>
               <div class="kpi-label">Critical</div>
             </div>
           </div>
           <div class="kpi-card">
-            <div class="kpi-icon purple"><svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke-width="2"/></svg></div>
+            <div class="kpi-icon purple">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><polyline points="22,12 18,12 15,21 9,3 6,12 2,12" stroke-width="2"/></svg>
+            </div>
             <div class="kpi-body">
-              <div class="kpi-val" id="kpi-avg-res">—</div>
-              <div class="kpi-label">Avg Resolution</div>
+              <div class="kpi-val" id="kpi-avg-res">0%</div>
+              <div class="kpi-label">Resolution Rate</div>
+            </div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-icon red">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor"><circle cx="12" cy="12" r="10" stroke-width="2"/><line x1="12" y1="8" x2="12" y2="12" stroke-width="2"/><line x1="12" y1="16" x2="12.01" y2="16" stroke-width="2"/></svg>
+            </div>
+            <div class="kpi-body">
+              <div class="kpi-val red-val" id="kpi-overdue">0</div>
+              <div class="kpi-label">Overdue</div>
             </div>
           </div>
         </div>
@@ -190,17 +206,15 @@
           </div>
           <div id="recent-tickets-list"></div>
         </div>
-
       </section>
 
-      <!-- ── VIEW: NEW TICKET ── -->
+      <!-- VIEW: NEW TICKET -->
       <section class="view" id="view-new-ticket">
         <div class="form-card">
           <div class="form-card-head">
             <h2>Submit a Support Ticket</h2>
             <p>Fill in the details below and your request will be tracked automatically.</p>
           </div>
-
           <div class="form-grid">
             <div class="field-group">
               <label>TICKET TITLE <span class="req">*</span></label>
@@ -250,16 +264,20 @@
               <label>ASSIGNED TO</label>
               <input type="text" id="t-assigned" placeholder="Technician name (optional)" />
             </div>
+            <div class="field-group">
+              <label>DUE DATE</label>
+              <input type="date" id="t-due" />
+            </div>
           </div>
-
           <div class="field-group full-col">
             <label>DESCRIPTION <span class="req">*</span></label>
-            <textarea id="t-desc" rows="5" placeholder="Describe the issue in detail. Include any error messages, steps to reproduce, and impact on work..."></textarea>
+            <textarea id="t-desc" rows="5" placeholder="Describe the issue in detail. Include error messages, steps to reproduce, and impact on work."></textarea>
           </div>
-
+          <div class="ticket-id-preview">
+            Next Ticket ID: <span id="next-ticket-id">TKT-011</span>
+          </div>
           <div id="form-err" class="err-msg hidden">Please fill in all required fields.</div>
-          <div id="form-success" class="success-msg hidden">Ticket submitted successfully.</div>
-
+          <div id="form-success" class="success-msg hidden"></div>
           <div class="form-actions">
             <button class="btn-ghost" onclick="resetForm()">Clear Form</button>
             <button class="btn-primary" onclick="submitTicket()">Submit Ticket</button>
@@ -267,7 +285,7 @@
         </div>
       </section>
 
-      <!-- ── VIEW: ALL TICKETS ── -->
+      <!-- VIEW: ALL TICKETS -->
       <section class="view" id="view-all-tickets">
         <div class="tickets-toolbar">
           <div class="filter-group">
@@ -313,6 +331,7 @@
                 <th>Status</th>
                 <th>Assigned</th>
                 <th>Date</th>
+                <th>Due Date</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -321,7 +340,7 @@
         </div>
       </section>
 
-      <!-- ── VIEW: REPORT ── -->
+      <!-- VIEW: REPORT -->
       <section class="view" id="view-report">
         <div class="report-grid">
           <div class="report-card">
@@ -354,7 +373,7 @@
     <div class="modal" onclick="event.stopPropagation()">
       <div class="modal-head">
         <span class="modal-ticket-id" id="modal-id"></span>
-        <button class="modal-close" onclick="closeModal()">✕</button>
+        <button class="modal-close" onclick="closeModal()">X</button>
       </div>
       <h3 class="modal-title" id="modal-title"></h3>
       <div class="modal-meta" id="modal-meta"></div>
@@ -370,6 +389,18 @@
         </select>
       </div>
     </div>
+  </div>
+
+  <!-- EMAIL NOTIFICATION TOAST -->
+  <div id="email-toast" class="email-toast hidden">
+    <div class="toast-icon">
+      <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-width="2"/><polyline points="22,6 12,13 2,6" stroke-width="2"/></svg>
+    </div>
+    <div class="toast-body">
+      <div class="toast-title">Email notification sent</div>
+      <div class="toast-msg" id="toast-msg"></div>
+    </div>
+    <button class="toast-close" onclick="document.getElementById('email-toast').classList.add('hidden')">X</button>
   </div>
 
   <script src="script.js"></script>
